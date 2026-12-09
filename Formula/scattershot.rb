@@ -3,7 +3,7 @@ class Scattershot < Formula
   homepage "https://github.com/i/scattershot"
   # The repository is private, so the source is cloned over SSH with the
   # installing user's GitHub key, and there are no tagged releases yet.
-  head "git@github.com:i/scattershot.git", branch: "main"
+  head "ssh://git@github.com/i/scattershot.git", branch: "main", using: :git
 
   depends_on "rust" => :build
   depends_on :macos
