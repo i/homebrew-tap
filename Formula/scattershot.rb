@@ -3,13 +3,13 @@ class Scattershot < Formula
   homepage "https://github.com/i/scattershot"
   # The repository is private, so the release asset is fetched through the
   # GitHub API with the installing user's token.
-  url "https://api.github.com/repos/i/scattershot/releases/assets/855964111",
+  url "https://api.github.com/repos/i/scattershot/releases/assets/856010049",
       headers: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
       ]
-  version "0.2.0"
-  sha256 "829c13ea7ab33234bf7f31ac45bdf6bdac61d14d1c9de4669c69f04b846ba7f0"
+  version "0.2.1"
+  sha256 "623667edcd705e2b6d31837cb1948d5aa828a22edbcffa180a4052d53ac02782"
 
   head do
     url "ssh://git@github.com/i/scattershot.git", branch: "main", using: :git
