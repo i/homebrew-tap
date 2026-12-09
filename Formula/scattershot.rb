@@ -3,13 +3,13 @@ class Scattershot < Formula
   homepage "https://github.com/i/scattershot"
   # The repository is private, so the release asset is fetched through the
   # GitHub API with the installing user's token.
-  url "https://api.github.com/repos/i/scattershot/releases/assets/855906628",
+  url "https://api.github.com/repos/i/scattershot/releases/assets/855964111",
       headers: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
       ]
-  version "0.1.0"
-  sha256 "fb6f00e250ebcaa30260a838d601febea0e439178718422bd8c7e9894f7e702f"
+  version "0.2.0"
+  sha256 "829c13ea7ab33234bf7f31ac45bdf6bdac61d14d1c9de4669c69f04b846ba7f0"
 
   head do
     url "ssh://git@github.com/i/scattershot.git", branch: "main", using: :git
@@ -24,6 +24,15 @@ class Scattershot < Formula
     else
       bin.install "scattershot"
     end
+
+    (buildpath/"config.toml").write Utils.safe_popen_read(bin/"scattershot", "config", "--template")
+    (etc/"scattershot").install "config.toml"
+  end
+
+  def caveats
+    <<~EOS
+      Your settings are in #{etc}/scattershot/config.toml. Run "scattershot config" to edit them.
+    EOS
   end
 
   service do
