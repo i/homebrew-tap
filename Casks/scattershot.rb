@@ -1,10 +1,10 @@
 cask "scattershot" do
-  version "0.2.9"
-  sha256 "08f00475b2acd02cd047712d98ec8b3fa047d7d809593df684c6e1075853f380"
+  version "0.2.10"
+  sha256 "f3070eed00a02241a6293335a37ebe03ffa531cea0693c0c184c0e722a86feda"
 
   # The repository is private, so the release asset is fetched through the
   # GitHub API with the installing user's token.
-  url "https://api.github.com/repos/i/scattershot/releases/assets/856480578",
+  url "https://api.github.com/repos/i/scattershot/releases/assets/856912395",
       header: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
