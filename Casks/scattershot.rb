@@ -1,10 +1,10 @@
 cask "scattershot" do
-  version "0.2.4"
-  sha256 "a37fcf5bcb0ab05331268a2c2ebcb60ca5e374fa5010b6f235369914ed8533f9"
+  version "0.2.5"
+  sha256 "469a113e36b6297544555943a5fbefd13cad6eaddefc9ad36dbde1d82dfbeddd"
 
   # The repository is private, so the release asset is fetched through the
   # GitHub API with the installing user's token.
-  url "https://api.github.com/repos/i/scattershot/releases/assets/856122891",
+  url "https://api.github.com/repos/i/scattershot/releases/assets/856168880",
       header: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
@@ -13,19 +13,20 @@ cask "scattershot" do
   desc "Screenshot annotator that turns UI touch-ups into instructions for coding agents"
   homepage "https://github.com/i/scattershot"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Scattershot.app"
   binary "#{appdir}/Scattershot.app/Contents/MacOS/scattershot"
 
-  # Opening the app starts the background daemon, which also adds it as a
-  # login item and writes the default config file.
-  postflight do
-    system_command "/usr/bin/open", args: ["#{appdir}/Scattershot.app"]
+  # Homebrew quarantines what it downloads, and Gatekeeper moves a quarantined
+  # app that has no Apple Developer ID signature to the Trash.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Scattershot.app"]
   end
 
-  # SIGTERM lets the daemon give back any macOS screenshot shortcuts it took over.
-  uninstall signal: [["TERM", "sh.scattershot"]]
+  # Quitting lets the daemon give back any macOS screenshot shortcuts it took
+  # over; on upgrade, Homebrew opens the new version again afterwards.
+  uninstall quit: "sh.scattershot"
 
   zap trash: [
     "~/Library/Application Support/Scattershot",
@@ -33,7 +34,8 @@ cask "scattershot" do
   ]
 
   caveats <<~EOS
-    Scattershot runs in the background and starts at login. Press Cmd+Shift+2 to capture.
-    Run "scattershot config" to change the shortcut and other settings.
+    Run "open -a Scattershot" once to start it. It runs in the background and
+    starts at every login. Press Cmd+Shift+2 to capture, and run
+    "scattershot config" to change the shortcut and other settings.
   EOS
 end
