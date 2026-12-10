@@ -1,8 +1,9 @@
 # i/tap
 
-Homebrew formulae for my tools.
+Homebrew casks for my tools.
 
-```sh
-brew tap i/tap git@github.com:i/homebrew-tap.git
-brew install --HEAD i/tap/scattershot
-```
+| Cask | What it is |
+| --- | --- |
+| [`scattershot`](https://github.com/i/scattershot) | Edit a screenshot into the UI you want, then hand the before, after and every change to your coding agent. |
+
+See each project's README for how to install it.
