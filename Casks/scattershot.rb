@@ -1,6 +1,6 @@
 cask "scattershot" do
-  version "0.2.24"
-  sha256 "9be2c69a91dce0bcf1d79325bd2e5e2440a71064ac9d44cbf24eafc9916dab91"
+  version "0.2.25"
+  sha256 "47be8fe47541f7b06c77871b928f94569624d4651854fb7dd91185b498ef5694"
 
   url "https://github.com/i/scattershot/releases/download/v#{version}/Scattershot-#{version}.zip"
   name "Scattershot"
